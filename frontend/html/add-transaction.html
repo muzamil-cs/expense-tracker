@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Transaction - Personal Expense Tracker</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Personal Expense Tracker</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="add-transaction.html">Add Transaction</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="profile.html">Profile</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </nav>
+    <hr>
+  </header>
+  <main>
+    <section>
+      <h2 id="formTitle">Add New Transaction</h2>
+      <form action="#" method="post" id="transactionForm">
+
+        <label for="type">Transaction Type:</label><br>
+        <select id="type" name="type">
+          <option value="">-- Select Type --</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select><br><br>
+
+        <label for="amount">Amount:</label><br>
+        <input type="number" id="amount" name="amount" placeholder="Enter amount"><br><br>
+
+        <label for="category">Category:</label><br>
+        <select id="category" name="category">
+          <option value="">-- Select Category --</option>
+          <option value="salary">Salary</option>
+          <option value="food">Food</option>
+          <option value="transport">Transport</option>
+          <option value="shopping">Shopping</option>
+          <option value="health">Health</option>
+          <option value="education">Education</option>
+          <option value="entertainment">Entertainment</option>
+          <option value="other">Other</option>
+        </select><br><br>
+
+        <label for="date">Date:</label><br>
+        <input type="date" id="date" name="date"><br><br>
+
+        <label for="description">Description:</label><br>
+        <textarea id="description" name="description" rows="4" cols="40" placeholder="Enter a short description..."></textarea><br><br>
+
+        <button type="submit" id="submitBtn">Add Transaction</button>
+        <button type="reset">Clear</button>
+
+      </form>
+    </section>
+  </main>
+  <hr>
+  <footer>
+    <p>&copy; 2025 Personal Expense Tracker. All rights reserved.</p>
+  </footer>
+  <script src="../js/script.js"></script>
+</body>
+</html>

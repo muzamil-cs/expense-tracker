@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction History - Personal Expense Tracker</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Personal Expense Tracker</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="add-transaction.html">Add Transaction</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="profile.html">Profile</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </nav>
+    <hr>
+  </header>
+  <main>
+    <section>
+      <h2>Transaction History</h2>
+      <p>Below is a list of all your recorded transactions.</p>
+      <button onclick="downloadReport()">📄 Download Financial Report (PDF)</button>
+      <input type="text" id="searchInput" placeholder="Search by category or description...">
+
+      <select id="sortType">
+        <option value="default">-- Sort By --</option>
+        <option value="dateNewest">Date (Newest First)</option>
+        <option value="dateOldest">Date (Oldest First)</option>
+        <option value="amountHigh">Amount (High to Low)</option>
+        <option value="amountLow">Amount (Low to High)</option>
+      </select>
+
+      <select id="filterType">
+        <option value="all">All</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Transaction ID</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Description</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="transactionTableBody">
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <hr>
+  <footer>
+    <p>&copy; 2025 Personal Expense Tracker. All rights reserved.</p>
+  </footer>
+  <script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Personal Expense Tracker</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Personal Expense Tracker</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="add-transaction.html">Add Transaction</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="profile.html">Profile</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+    <section>
+      <h2>My Profile</h2>
+
+      <div class="profile-card">
+        <div class="profile-avatar">
+          <span id="profileInitial">U</span>
+        </div>
+        <div class="profile-details">
+          <h3 id="profileName"></h3>
+          <p id="profileEmail"></p>
+          <span class="profile-role" id="profileRole"></span>
+        </div>
+      </div>
+
+    <section>
+      <h2>Update Profile</h2>
+      <form id="updateProfileForm">
+        <label for="updateName">Full Name:</label><br>
+        <input type="text" id="updateName" placeholder="Enter new name"><br><br>
+
+        <label for="updateEmail">Email Address:</label><br>
+        <input type="email" id="updateEmail" placeholder="Enter new email"><br><br>
+
+        <button type="submit" id="updateProfileBtn">Update Profile</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Change Password</h2>
+      <form id="changePasswordForm">
+        <label for="currentPassword">Current Password:</label><br>
+        <input type="password" id="currentPassword" placeholder="Enter current password"><br><br>
+
+        <label for="newPassword">New Password:</label><br>
+        <input type="password" id="newPassword" placeholder="Enter new password"><br><br>
+
+        <label for="confirmNewPassword">Confirm New Password:</label><br>
+        <input type="password" id="confirmNewPassword" placeholder="Confirm new password"><br><br>
+
+        <button type="submit" id="changePasswordBtn">Change Password</button>
+      </form>
+    </section>
+  </main>
+
+  <hr>
+  <footer>
+    <p>&copy; 2025 Personal Expense Tracker. All rights reserved.</p>
+  </footer>
+  <script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Personal Expense Tracker</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Personal Expense Tracker - Admin Panel</h1>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="admin.html">Admin Panel</a>
+      <a href="profile.html">Profile</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </nav>
+
+    <hr>
+  </header>
+
+  <main>
+
+    <!-- Dashboard -->
+    <section>
+
+      <h2>Admin Dashboard</h2>
+      <p>Welcome Admin! You have full control over the system.</p>
+
+      <div class="dashboard-cards">
+
+        <div class="card">
+          <article>
+            <h2>Total Users</h2>
+            <p id="totalUsers">0</p>
+          </article>
+        </div>
+
+        <div class="card">
+          <article>
+            <h2>Total Transactions</h2>
+            <p id="totalTransactions">0</p>
+          </article>
+        </div>
+
+        <div class="card">
+          <article>
+            <h2>Total Income</h2>
+            <p id="adminTotalIncome">Rs. 0</p>
+          </article>
+        </div>
+
+        <div class="card">
+          <article>
+            <h2>Total Expenses</h2>
+            <p id="adminTotalExpenses">Rs. 0</p>
+          </article>
+        </div>
+
+        <div class="card">
+          <article>
+            <h2>Total Balance</h2>
+            <p id="adminTotalBalance">Rs. 0</p>
+          </article>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Categories -->
+    <section>
+
+      <details class="admin-box" open>
+
+        <summary>Manage Categories</summary>
+
+        <br>
+
+        <form id="addCategoryForm">
+
+          <input
+            type="text"
+            id="categoryName"
+            placeholder="Category Name"
+            required>
+
+          <select id="categoryType">
+            <option value="both">Both</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+
+          <button type="submit">Add Category</button>
+
+        </form>
+
+        <br>
+
+        <table border="1">
+
+          <thead>
+
+            <tr>
+              <th>Category Name</th>
+              <th>Type</th>
+              <th>Action</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="categoriesTableBody"></tbody>
+
+        </table>
+
+      </details>
+
+    </section>
+
+
+    <!-- Users -->
+    <section>
+
+      <details class="admin-box">
+
+        <summary>All Registered Users</summary>
+
+        <br>
+
+        <table border="1">
+
+          <thead>
+
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Joined</th>
+              <th>Action</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="usersTableBody"></tbody>
+
+        </table>
+
+      </details>
+
+    </section>
+
+
+    <!-- Transactions -->
+    <section>
+
+      <details class="admin-box">
+
+        <summary>All Transactions</summary>
+
+        <br>
+
+        <table border="1">
+
+          <thead>
+
+            <tr>
+              <th>ID</th>
+              <th>User</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Action</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="adminTransactionsBody"></tbody>
+
+        </table>
+
+      </details>
+
+    </section>
+
+
+    <!-- Edit User Modal -->
+
+    <div id="editUserModal"
+      style="display:none;
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,.5);
+      z-index:999;">
+
+      <div
+        style="
+        background:white;
+        margin:100px auto;
+        width:400px;
+        padding:30px;
+        border-radius:10px;">
+
+        <h2>Edit User</h2>
+
+        <form id="editUserForm">
+
+          <input type="hidden" id="editUserId">
+
+          <label>Full Name</label><br>
+          <input
+            type="text"
+            id="editUserName"
+            placeholder="Enter Name">
+
+          <br><br>
+
+          <label>Email</label><br>
+          <input
+            type="email"
+            id="editUserEmail"
+            placeholder="Enter Email">
+
+          <br><br>
+
+          <label>Role</label><br>
+
+          <select id="editUserRole">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <br><br>
+
+          <button type="submit">Update User</button>
+
+          <button
+            type="button"
+            onclick="closeEditModal()">
+            Cancel
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <hr>
+
+  <footer>
+    <p>&copy; 2025 Personal Expense Tracker. All rights reserved.</p>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>
