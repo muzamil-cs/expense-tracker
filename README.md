@@ -63,6 +63,13 @@ WEBAPP_PROJECT_MUZAMIL
 
 ## How to Run the Project
 
+## Environment Setup
+Create a `.env` file inside the backend folder:
+
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+
 ### Step 1: Install Dependencies
 
 Open Terminal inside the **backend** folder.
